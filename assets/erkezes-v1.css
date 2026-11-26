@@ -1,0 +1,17 @@
+.booking-options { margin: 14px 0; font-size: 14px; }
+.booking-options summary { cursor: pointer; width: fit-content; }
+.booking-options p { margin-top: 10px; max-width: 65ch; }
+.inline-links { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; margin-top: 12px; }
+.inline-links a, .room-detail { font-size: 14px; padding-block: 7px; }
+.room-detail { display: block; width: fit-content; margin-top: 9px; }
+#direct-booking { margin-bottom: 16px; }
+.arrival { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: clamp(24px,6vw,100px); }
+.arrival img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.arrival p { max-width: 48ch; margin: 14px 0; }
+.arrival dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; }
+.arrival dd { margin: 0; }
+.arrival dt { font-weight: 600; }
+@media (max-width: 700px) {
+  .arrival { grid-template-columns: 1fr; }
+  .arrival img { aspect-ratio: 16/9; }
+}
