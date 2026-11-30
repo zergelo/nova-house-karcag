@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Nova House">
+  <rect width="64" height="64" rx="13" fill="#172a47"/>
+  <g fill="none" stroke="#f3d69a" stroke-width="3" stroke-linecap="square">
+    <path d="M12 50V29a20 20 0 0 1 40 0v21H12Z"/>
+    <path d="M21 42V25l22 18V26"/>
+  </g>
+  <path fill="#f3d69a" d="m43 11 1.7 5.3L50 18l-5.3 1.7L43 25l-1.7-5.3L36 18l5.3-1.7z"/>
+</svg>
