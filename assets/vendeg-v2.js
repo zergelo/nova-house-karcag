@@ -1,3 +1,4 @@
+(() => {
 // Rotating guest quotes. Real Booking.com excerpts, 73 reviews at 8.1/10.
 const deck = document.querySelector('.review-deck');
 if (deck) {
@@ -33,3 +34,4 @@ if (deck) {
   show(0);
   play();
 }
+})();

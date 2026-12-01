@@ -1,3 +1,4 @@
+(() => {
 const viewer = document.querySelector('#viewer');
 const preview = viewer.querySelector('img');
 const caption = viewer.querySelector('figcaption');
@@ -52,3 +53,4 @@ viewer.addEventListener('pointerup', event => {
   const delta = event.clientX - touchX;
   if (Math.abs(delta) > 40) step(delta < 0 ? 1 : -1);
 });
+})();
