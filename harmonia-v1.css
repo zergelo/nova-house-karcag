@@ -1,0 +1,38 @@
+/* DESIGN-IS-2026-12-01 verdict fixes (P0–P2). */
+/* 1. Header proportion */
+.mast { padding-block: 12px; }
+.brand .brand-logo { height: 64px; border-radius: 8px; }
+@media (max-width: 700px) {
+  .mast { padding: 10px 5% 8px; }
+  .brand .brand-logo { height: 44px; border-radius: 6px; }
+  .mast nav { padding-top: 2px; }
+  .mast nav a { padding-block: 6px; }
+}
+/* 2. Lightbox arrow contrast */
+.lightbox-prev, .lightbox-next { background: #000000c7; box-shadow: 0 0 0 2px #ffffff40; }
+/* 3. Tap targets */
+.text-link, .room-detail, nav a, footer a, .inline-links a { min-height: 24px; align-content: center; display: inline-block; }
+.review-dots button { width: 14px; height: 14px; position: relative; }
+.review-dots button::after { content: ""; position: absolute; inset: -5px; }
+/* 4. Type scale */
+.booking-strip h2 { font-size: clamp(30px, 3vw, 40px); }
+.eyebrow, .room-meta { font-size: 12px; }
+/* 5. Section separation */
+.editorial { background: #eef2f6; }
+.experience { background: #d9e5ee; }
+/* 6. Logo intrinsic size guard */
+.brand-logo, .about-logo { aspect-ratio: 3 / 2; }
+.text-link, .room-detail { padding-block: 3px; }
+.booking-options summary { padding-block: 4px; }
+/* Remaining audit findings. */
+/* Mobile H1/H2 flatness: H1 49px vs H2 46px -> real step */
+@media (max-width: 700px) {
+  h2 { font-size: clamp(34px, 9.5vw, 40px); }
+  .window-hero figure { aspect-ratio: 1.45; }
+  .window-copy { padding-bottom: 14px; }
+}
+/* Two golds: site gold #f3d69a vs logo amber #e9a836 -> shared warm accent */
+:root { --nova-gold: #f0d29a; }
+.window-copy h1 span, .guide-cover h1 em, footer .brand { color: var(--nova-gold); }
+.window-copy .eyebrow, .window-copy .dark-button, .guide-cover .cream-button { color: var(--ink); }
+.window-copy .dark-button, .guide-cover .cream-button { background: var(--nova-gold); }
