@@ -27,7 +27,7 @@
 .about-copy p { margin: 0 0 16px; max-width: 62ch; line-height: 1.7; }
 .about-slogan { font: italic clamp(20px,2.4vw,30px)/1.4 var(--serif); color: var(--pine); }
 
-.brand .brand-logo { height: 56px; width: auto; border-radius: 10px; display: block; border: 1px solid #ffffff26; }
-@media (max-width: 700px) { .brand .brand-logo { height: 44px; } }
+.brand .brand-logo { height: 64px; width: auto; border-radius: 10px; display: block; border: 1px solid #ffffff26; }
+@media (max-width: 700px) { .brand .brand-logo { height: 48px; } }
 .about-logo { width: min(560px, 100%); height: auto; border-radius: 14px; box-shadow: 0 12px 30px #172a4726; margin-bottom: 22px; }
 @media (max-width: 700px) { .brand-logo { height: 44px; border-radius: 8px; } }
