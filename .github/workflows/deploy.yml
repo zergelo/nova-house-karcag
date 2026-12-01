@@ -1,0 +1,16 @@
+name: Trigger Coolify build on VPS2
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask Coolify (prod-02) to build main
+        run: |
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $COOLIFY_TOKEN" \
+            "http://13.140.182.77:8000/api/v1/deploy?uuid=dabahbufqyzgcmtunfwptebp&force=true"
+        env:
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
