@@ -1,0 +1,26 @@
+/* Nova House motion — GPU-friendly reveal and review carousel. */
+[data-nova-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .45s cubic-bezier(.2,0,.2,1), transform .45s cubic-bezier(.2,0,.2,1);
+  transition-delay: var(--nova-delay, 0ms);
+}
+[data-nova-reveal="from-right"] { transform: translateX(18px); }
+[data-nova-reveal="from-left"]  { transform: translateX(-18px); }
+[data-nova-reveal="fade-only"]  { transform: none; }
+[data-nova-reveal].is-visible   { opacity: 1; transform: none; }
+.review-stage { perspective: 900px; }
+.review-card { transition: opacity .3s ease, transform .3s ease; }
+.review-card.enter-from-right { opacity: 0; transform: translateX(20px) rotateY(1deg); }
+.review-card.enter-from-left  { opacity: 0; transform: translateX(-20px) rotateY(-1deg); }
+.review-card.active           { opacity: 1; transform: translateX(0) rotateY(0); }
+.room-photo img { transition: transform .28s cubic-bezier(.2,0,.2,1); }
+.story:hover img { transform: scale(1.015); }
+.story img { transition: transform .28s cubic-bezier(.2,0,.2,1); }
+.brand-logo { transition: transform .18s ease; }
+.brand:hover .brand-logo { transform: scale(1.02); }
+@media (prefers-reduced-motion: reduce) {
+  [data-nova-reveal], .review-card, .room-photo img, .story img, .brand-logo {
+    opacity: 1 !important; transform: none !important; transition: none !important;
+  }
+}
