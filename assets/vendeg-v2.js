@@ -3,7 +3,7 @@
 const deck = document.querySelector('.review-deck');
 if (deck) {
   const cards = [...deck.querySelectorAll('.review-card')];
-  const dots = [...deck.querySelectorAll('.review-dots button')];
+  const dots = [...document.querySelectorAll('.review-dots button')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let current = 0;
   let timer = 0;
