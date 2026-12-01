@@ -22,3 +22,6 @@
   .lightbox-prev, .lightbox-next { position: fixed; top: 50%; transform: translateY(-50%); background: #00000080; }
   .lightbox-prev { left: 6px; } .lightbox-next { right: 6px; }
 }
+.about { max-width: 900px; }
+.about-copy p { margin: 0 0 16px; max-width: 62ch; line-height: 1.7; }
+.about-slogan { font: italic clamp(20px,2.4vw,30px)/1.4 var(--serif); color: var(--pine); }
