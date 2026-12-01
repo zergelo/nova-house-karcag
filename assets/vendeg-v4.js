@@ -10,7 +10,7 @@
     const target = (next + cards.length) % cards.length;
     if (target === current) return;
     const from = cards[current], to = cards[target];
-    if (from !== to) from.hidden = true;
+    if (from !== to) { from.hidden = true; from.classList.remove('active','enter-from-right','enter-from-left'); }
     to.hidden = false;
     if (reduced) { to.classList.add('active'); to.classList.remove('enter-from-right','enter-from-left'); }
     else {
