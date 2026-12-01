@@ -22,3 +22,5 @@
 .experience { background: #d9e5ee; }
 /* 6. Logo intrinsic size guard */
 .brand-logo, .about-logo { aspect-ratio: 3 / 2; }
+.text-link, .room-detail { padding-block: 3px; }
+.booking-options summary { padding-block: 4px; }
