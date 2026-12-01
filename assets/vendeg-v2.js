@@ -16,7 +16,7 @@ if (deck) {
 
   function play() {
     if (reduced || timer) return;
-    timer = setInterval(() => show(current + 1), 5000);
+    timer = setInterval(() => show(current + 1), 2000);
   }
 
   function pause() {
