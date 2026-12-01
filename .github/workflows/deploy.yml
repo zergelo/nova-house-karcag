@@ -11,6 +11,6 @@ jobs:
         run: |
           curl -fsS -X POST \
             -H "Authorization: Bearer $COOLIFY_TOKEN" \
-            "http://13.140.182.77:8000/api/v1/deploy?uuid=dabahbufqyzgcmtunfwptebp&force=true"
+            "https://coolify.nestiq.hu/api/v1/deploy?uuid=dabahbufqyzgcmtunfwptebp&force=true"
         env:
           COOLIFY_TOKEN: ${{ secrets.COOLIFY_TOKEN }}
