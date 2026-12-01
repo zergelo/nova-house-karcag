@@ -1,0 +1,24 @@
+.reviews { background: #e0e9ef; }
+.review-deck { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(8px,2vw,28px); }
+.review-stage { position: relative; min-height: 170px; }
+.review-card { margin: 0; padding: clamp(22px,3vw,40px) clamp(20px,4vw,56px); background: #fffdf8; border: 1px solid var(--line); }
+.review-card blockquote { margin: 0; font: italic clamp(19px,2.1vw,30px)/1.45 var(--serif); color: var(--ink); }
+.review-card figcaption { margin-top: 14px; font-size: 13px; color: #47576b; }
+.review-prev, .review-next, .review-dots button { cursor: pointer; }
+.review-prev, .review-next { width: 44px; height: 44px; border: 1px solid #89948a; border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 22px; line-height: 1; }
+.review-dots { display: flex; justify-content: center; gap: 9px; margin-top: 18px; }
+.review-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: #b9c4cc; }
+.review-dots button[aria-current="true"] { background: var(--ink); }
+.review-source { margin-top: 16px; font-size: 12px; color: #52635a; }
+.lightbox-strip { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; }
+.lightbox-strip figure { margin: 0; }
+.lightbox-prev, .lightbox-next { width: 42px; height: 42px; border: 0; border-radius: 50%; background: var(--pine); color: #fff; font-size: 22px; cursor: pointer; }
+.lightbox-foot { display: flex; justify-content: space-between; gap: 12px; margin-top: 10px; font-size: 13px; color: #52635a; }
+.lightbox-hint { color: #8a97a5; }
+@media (max-width: 700px) {
+  .review-deck { grid-template-columns: 1fr; }
+  .review-prev, .review-next { display: none; }
+  .review-stage { min-height: 0; }
+  .lightbox-prev, .lightbox-next { position: fixed; top: 50%; transform: translateY(-50%); background: #00000080; }
+  .lightbox-prev { left: 6px; } .lightbox-next { right: 6px; }
+}
