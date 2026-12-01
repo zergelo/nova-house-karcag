@@ -90,7 +90,7 @@ footer p { margin-top: 10px; }
 footer small { color: #ced6ca; }
 footer details { grid-column: 1/-1; padding-top: 12px; border-top: 1px solid #627068; font-size: 12px; }
 summary, dialog button { cursor: pointer; }
-dialog { border: 0; color: var(--ink); background: var(--paper); padding: 15px; max-width: 94vw; max-height: 92vh; }
+dialog { border: 0; color: var(--ink); background: var(--paper); padding: 15px; width: min(88vw, 1500px); max-width: 96vw; max-height: 94vh; }
 dialog img { max-height: 72vh; max-width: 85vw; object-fit: contain; margin: auto; }
 dialog figcaption { margin-top: 9px; font-size: 14px; }
 dialog button { display: block; margin: 0 0 10px auto; background: var(--pine); color: white; border: 0; padding: 8px 14px; }
