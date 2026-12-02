@@ -44,3 +44,5 @@
 .availability-name small, .availability-price small { color: #47576b; }
 .availability-price { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .availability-note, .availability-empty { margin-top: 8px; color: #47576b; font-size: 13px; }
+
+.availability-empty[role="alert"], .availability-empty { padding: 12px 14px; background: #f6e7dc; border-left: 4px solid #b37134; color: #3c291e; font-size: 15px; }

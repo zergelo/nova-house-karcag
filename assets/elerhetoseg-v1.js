@@ -8,9 +8,11 @@
 
   function render(rows, nights) {
     if (!rows.length) {
-      panel.innerHTML = '<p class="availability-empty">Erre az időszakra nincs szabad szobánk. Próbáljátok másik dátummal, vagy írjatok nekünk.</p>';
+      panel.innerHTML = '<p class="availability-empty"><strong>Erre az időszakra nincs szabad szobánk.</strong><br>Próbáljatok másik dátumot választani, vagy írjatok nekünk, és segítünk.</p>';
+      panel.setAttribute('role', 'alert');
       return;
     }
+    panel.removeAttribute('role');
     const items = rows.map(row => `
       <li>
         <span class="availability-name">${row.nev} <small>· ${row.szabad_szoba} szabad</small></span>
@@ -40,5 +42,7 @@
   }
 
   let timer = 0;
-  form.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(load, 350); });
+  function schedule() { clearTimeout(timer); timer = setTimeout(load, 350); }
+  form.addEventListener('input', schedule);
+  form.addEventListener('change', schedule);
 })();
