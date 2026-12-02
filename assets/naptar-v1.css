@@ -1,15 +1,20 @@
 /* Compact availability calendar in the booking strip. */
-.naptar { margin-top: 12px; border: 1px solid var(--line); background: #fffdf8; padding: 10px; }
+.naptar-wrap { margin-top: 12px; border: 1px solid var(--line); background: #fffdf8; }
+.naptar-wrap summary { list-style: none; cursor: pointer; padding: 10px 12px; font-size: 13px; font-weight: 600; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+.naptar-wrap summary::-webkit-details-marker { display: none; }
+.naptar-chevron { margin-left: auto; color: #52635a; transition: transform .18s ease; }
+.naptar-wrap[open] .naptar-chevron { transform: rotate(180deg); }
+.naptar { padding: 8px; border: 0; border-top: 1px solid var(--line); }
 .naptar-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-.naptar-month { font: italic 17px/1.2 var(--serif); color: var(--ink); text-transform: capitalize; }
+.naptar-month { font: italic 15px/1.2 var(--serif); color: var(--ink); text-transform: capitalize; }
 .naptar-nav { display: flex; gap: 6px; }
-.naptar-nav button { width: 28px; height: 28px; border: 1px solid #89948a; background: transparent; color: var(--ink); border-radius: 4px; cursor: pointer; font-size: 16px; line-height: 1; }
+.naptar-nav button { width: 24px; height: 24px; font-size: 13px; border: 1px solid #89948a; background: transparent; color: var(--ink); border-radius: 4px; cursor: pointer; font-size: 16px; line-height: 1; }
 .naptar-nav button:hover { background: var(--sand); }
-.naptar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; }
-.naptar-dow { font-size: 10px; font-weight: 700; color: #3c4a52; text-align: center; padding: 3px 0; }
-.naptar-day { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; min-height: 34px; padding: 2px; border: 1px solid #c8ccc9; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; border-radius: 3px; }
-.naptar-day b { font-size: 12.5px; line-height: 1; font-weight: 600; }
-.naptar-day i { font-size: 9.5px; line-height: 1.1; font-style: normal; font-weight: 600; }
+.naptar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 1.5px; }
+.naptar-dow { font-size: 8.5px; font-weight: 700; color: #3c4a52; text-align: center; padding: 2px 0; }
+.naptar-day { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; min-height: 24px; padding: 1px; border: 1px solid #c8ccc9; background: var(--paper); color: var(--ink); font: inherit; cursor: pointer; border-radius: 2px; }
+.naptar-day b { font-size: 10.5px; line-height: 1; font-weight: 600; }
+.naptar-day i { font-size: 8px; line-height: 1; font-style: normal; font-weight: 600; }
 .naptar-day.free { background: #dcead9; border-color: #4d8b57; color: #1d3a24; }
 .naptar-day.free i { color: #2c5a37; }
 .naptar-day.limited { background: #ffd98f; border-color: #a35c0e; }
@@ -23,14 +28,13 @@
 .naptar-day.is-arrival, .naptar-day.is-departure { background: #874927; border-color: #5e3015; color: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
 .naptar-day.is-arrival i, .naptar-day.is-departure i { color: #f4e3cf; }
 .naptar-day:not(:disabled):hover { border-color: var(--ink); }
-.naptar-legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 8px; font-size: 10.5px; color: #47576b; }
-.naptar-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; border: 1px solid var(--line); vertical-align: -1px; }
+.naptar-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; padding: 0 2px 6px; font-size: 9.5px; color: #47576b; }
+.naptar-legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 3px; margin-right: 5px; border: 1px solid var(--line); vertical-align: -1px; }
 .naptar-legend .lg-free::before { background: #eaf0ea; border-color: #a5b6a7; }
 .naptar-legend .lg-limited::before { background: #f6e7dc; border-color: #b37134; }
 .naptar-legend .lg-full::before { background: #f1ede3; }
 .naptar-grid.loading { opacity: .55; }
 @media (max-width: 700px) {
-  .naptar { padding: 10px; }
-  .naptar-day { min-height: 40px; }
+  .naptar-day { min-height: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { .naptar-day, .naptar-grid { transition: none !important; } }

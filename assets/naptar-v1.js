@@ -1,8 +1,9 @@
 // Compact month availability calendar fed by the DigitHotel daily API.
 (() => {
+  const wrap = document.querySelector('#naptar-wrap');
   const root = document.querySelector('#naptar');
   const form = document.querySelector('#enquiry');
-  if (!root || !form) return;
+  if (!root || !form || !wrap) return;
   const { arrival, departure } = form.elements;
   const monthLabel = root.querySelector('.naptar-month');
   const prevBtn = root.querySelector('.naptar-prev');
@@ -100,5 +101,9 @@
 
   const now = new Date(); now.setDate(1);
   view = new Date(now.getFullYear(), now.getMonth(), 1);
-  loadMonth();
+  let loaded = false;
+  wrap.addEventListener('toggle', () => {
+    if (wrap.open && !loaded) { loaded = true; loadMonth(); }
+    else if (wrap.open) renderGrid();
+  });
 })();

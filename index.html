@@ -52,7 +52,9 @@
     <button class="dark-button">Ajánlatot kérek <span>↗</span></button>
   </form><noscript><a href="mailto:eurokarcag@gmail.com">Ajánlatkérés e-mailben</a></noscript>
   <div id="elerhetoseg" aria-live="polite" hidden></div>
-  <div id="naptar" class="naptar" aria-label="Szabad szobák naptár">
+  <details class="naptar-wrap" id="naptar-wrap">
+    <summary>Foglaltsági naptár <span class="naptar-chevron" aria-hidden="true">▾</span></summary>
+    <div id="naptar" class="naptar" aria-label="Szabad szobák naptár">
     <div class="naptar-head">
       <button type="button" class="naptar-prev" aria-label="Előző hónap">‹</button>
       <span class="naptar-month"></span>
@@ -63,6 +65,7 @@
       <span class="lg-free">szabad</span><span class="lg-limited">kevés hely</span><span class="lg-full">foglalt</span>
     </div>
   </div>
+  </details>
   <p class="hint">Válasszátok ki a dátumokat, majd küldjétek el a levelet a saját levelezőtökből (eurokarcag@gmail.com). Válaszban megírjuk, melyik szobánk szabad és mennyibe kerül.</p>
   <details class="booking-options"><summary>Foglalás a Booking.com-on vagy a Szallas.hu-n</summary>
     <p>Az árakat és a lemondás feltételeit a választott időpontnál látjátok.</p>
