@@ -11,6 +11,8 @@
   <script defer src="assets/foglalas-config-v1.js"></script>
   <script defer src="assets/enquiry-v7.js"></script>
   <script defer src="assets/elerhetoseg-v1.js"></script>
+  <script defer src="assets/naptar-v1.js"></script>
+  <link rel="stylesheet" href="assets/naptar-v1.css">
   <script defer src="assets/gallery-v3.js"></script>
   <script defer src="assets/vendeg-v4.js"></script>
   <link rel="stylesheet" href="assets/vendeg-v1.css">
@@ -50,6 +52,17 @@
     <button class="dark-button">Ajánlatot kérek <span>↗</span></button>
   </form><noscript><a href="mailto:eurokarcag@gmail.com">Ajánlatkérés e-mailben</a></noscript>
   <div id="elerhetoseg" aria-live="polite" hidden></div>
+  <div id="naptar" class="naptar" aria-label="Szabad szobák naptár">
+    <div class="naptar-head">
+      <button type="button" class="naptar-prev" aria-label="Előző hónap">‹</button>
+      <span class="naptar-month"></span>
+      <button type="button" class="naptar-next" aria-label="Következő hónap">›</button>
+    </div>
+    <div class="naptar-grid" role="grid"></div>
+    <div class="naptar-legend">
+      <span class="lg-free">szabad</span><span class="lg-limited">kevés hely</span><span class="lg-full">foglalt</span>
+    </div>
+  </div>
   <p class="hint">Válasszátok ki a dátumokat, majd küldjétek el a levelet a saját levelezőtökből (eurokarcag@gmail.com). Válaszban megírjuk, melyik szobánk szabad és mennyibe kerül.</p>
   <details class="booking-options"><summary>Foglalás a Booking.com-on vagy a Szallas.hu-n</summary>
     <p>Az árakat és a lemondás feltételeit a választott időpontnál látjátok.</p>
