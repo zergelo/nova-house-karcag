@@ -1,0 +1,44 @@
+(() => {
+  const form = document.querySelector('#enquiry');
+  const panel = document.querySelector('#elerhetoseg');
+  if (!form || !panel) return;
+  const { arrival, departure, guests } = form.elements;
+
+  const forint = new Intl.NumberFormat('hu-HU');
+
+  function render(rows, nights) {
+    if (!rows.length) {
+      panel.innerHTML = '<p class="availability-empty">Erre az időszakra nincs szabad szobánk. Próbáljátok másik dátummal, vagy írjatok nekünk.</p>';
+      return;
+    }
+    const items = rows.map(row => `
+      <li>
+        <span class="availability-name">${row.nev} <small>· ${row.szabad_szoba} szabad</small></span>
+        <span class="availability-price">${forint.format(Number(row.teljes_ar))} Ft<small> / ${nights} éjszaka</small></span>
+      </li>`).join('');
+    panel.innerHTML = `<p class="availability-title">Szabad szobák ebben az időszakban</p><ul>${items}</ul>
+      <p class="availability-note">Az árak a teljes tartózkodásra értendők, a foglalási rendszer jelenlegi kínálata szerint.</p>`;
+  }
+
+  async function load() {
+    if (!arrival.value || !departure.value || !form.checkValidity()) {
+      panel.hidden = true;
+      panel.innerHTML = '';
+      return;
+    }
+    const nights = Math.round((new Date(departure.value) - new Date(arrival.value)) / 86400000);
+    panel.hidden = false;
+    panel.innerHTML = '<p class="availability-title">Szabad szobák betöltése…</p>';
+    try {
+      const response = await fetch(`api/elerhetoseg.php?datum1=${arrival.value}&datum2=${departure.value}`);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Hiba a lekérdezés során.');
+      render(data.rows, nights);
+    } catch (error) {
+      panel.innerHTML = `<p class="availability-empty">${error.message} Írjatok nekünk, és igyekszünk segíteni.</p>`;
+    }
+  }
+
+  let timer = 0;
+  form.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(load, 350); });
+})();

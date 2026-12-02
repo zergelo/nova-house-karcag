@@ -36,3 +36,11 @@
 .window-copy h1 span, .guide-cover h1 em, footer .brand { color: var(--nova-gold); }
 .window-copy .eyebrow, .window-copy .dark-button, .guide-cover .cream-button { color: var(--ink); }
 .window-copy .dark-button, .guide-cover .cream-button { background: var(--nova-gold); }
+/* Élő elérhetőség a foglalási sávban */
+#elerhetoseg { margin-top: 14px; font-size: 14px; }
+.availability-title { font-weight: 600; margin-bottom: 8px; }
+#elerhetoseg ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+#elerhetoseg li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; background: #edf1f5; }
+.availability-name small, .availability-price small { color: #47576b; }
+.availability-price { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.availability-note, .availability-empty { margin-top: 8px; color: #47576b; font-size: 13px; }
