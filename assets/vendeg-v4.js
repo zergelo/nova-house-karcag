@@ -23,7 +23,7 @@
     current = target;
     dots.forEach((dot, i) => dot.setAttribute('aria-current', i === target));
   }
-  function play() { if (reduced || running) return; running = true; timer = setInterval(() => show(current + 1, 1), 3000); }
+  function play() { if (reduced || running) return; running = true; timer = setInterval(() => show(current + 1, 1), 4000); }
   function pause() { clearInterval(timer); running = false; }
   function step(dir) { pause(); show(current + dir, dir); play(); }
 
