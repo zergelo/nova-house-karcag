@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 const DIGITHOTEL_URL = 'https://www.digithotel.eu/service/request_handler.php';
-const CACHE_TTL = 300;
+const CACHE_TTL = 60;
 
 function sendJson(array $payload, int $status = 200): never
 {
