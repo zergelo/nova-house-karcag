@@ -1,10 +1,10 @@
 /* DESIGN-IS-2026-12-01 verdict fixes (P0–P2). */
 /* 1. Header proportion */
 .mast { padding-block: 12px; }
-.brand .brand-logo { height: 64px; border-radius: 8px; }
+.brand .brand-logo { height: 64px; width: auto; border-radius: 8px; }
 @media (max-width: 700px) {
   .mast { padding: 10px 5% 8px; }
-  .brand .brand-logo { height: 44px; border-radius: 6px; }
+  .brand .brand-logo { height: 44px; width: auto; border-radius: 6px; }
   .mast nav { padding-top: 2px; }
   .mast nav a { padding-block: 6px; }
 }
