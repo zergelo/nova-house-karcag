@@ -9,7 +9,7 @@
 .review-dots { display: flex; justify-content: center; gap: 9px; margin-top: 18px; }
 .review-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: #b9c4cc; }
 .review-dots button[aria-current="true"] { background: var(--ink); }
-.review-source { margin-top: 16px; font-size: 12px; color: #52635a; }
+
 .lightbox-strip { display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: clamp(6px,1vw,14px); }
 .lightbox-strip figure { margin: 0; min-width: 0; }
 .lightbox-strip img { width: 100%; height: auto; max-height: 82vh; object-fit: contain; display: block; }
