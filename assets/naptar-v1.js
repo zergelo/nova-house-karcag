@@ -73,18 +73,17 @@
   }
 
   function syncForm(isoDate) {
-    if (!pendingArrival || (arrival.value && departure.value)) {
-      pendingArrival = isoDate;
-      arrival.value = isoDate;
-      departure.value = '';
-    } else if (isoDate > pendingArrival) {
-      departure.value = isoDate;
-      pendingArrival = null;
-    } else {
-      pendingArrival = isoDate;
-      arrival.value = isoDate;
-      departure.value = '';
-    }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return;
+    try {
+      if (!pendingArrival || (arrival.value && departure.value) || isoDate <= (pendingArrival || '')) {
+        pendingArrival = isoDate;
+        arrival.value = isoDate;
+        departure.value = '';
+      } else {
+        departure.value = isoDate;
+        pendingArrival = null;
+      }
+    } catch { /* A böngésző elutasíthatja az érvénytelen tartományt; a mezők maradnak. */ }
     form.dispatchEvent(new Event('input', { bubbles: true }));
   }
 

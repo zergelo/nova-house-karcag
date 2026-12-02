@@ -36,8 +36,8 @@
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Hiba a lekérdezés során.');
       render(data.rows, nights);
-    } catch (error) {
-      panel.innerHTML = `<p class="availability-empty">${error.message} Írjatok nekünk, és igyekszünk segíteni.</p>`;
+    } catch {
+      panel.innerHTML = '<p class="availability-empty"><strong>Az elérhetőség most nem tudta betölteni.</strong><br>Írjatok nekünk a dátumokkal, és megmondjuk, mi szabad.</p>';
     }
   }
 
