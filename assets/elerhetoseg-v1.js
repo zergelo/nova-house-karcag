@@ -34,7 +34,11 @@
     try {
       const response = await fetch(`api/elerhetoseg.php?datum1=${arrival.value}&datum2=${departure.value}`);
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Hiba a lekérdezés során.');
+      if (!response.ok) {
+        const msg = data.error || 'Az elérhetőség most nem tudta betölteni. Írjatok nekünk a dátumokkal.';
+        panel.innerHTML = `<p class="availability-empty"><strong>${msg}</strong></p>`;
+        return;
+      }
       render(data.rows, nights);
     } catch {
       panel.innerHTML = '<p class="availability-empty"><strong>Az elérhetőség most nem tudta betölteni.</strong><br>Írjatok nekünk a dátumokkal, és megmondjuk, mi szabad.</p>';
