@@ -1,18 +1,11 @@
-// Foglalási folyamat a foglalási sávban. Csak tesztüzemmódban aktív (index.html?teszt=<kulcs>).
+// Foglalási folyamat a foglalási sávban. Az időszakot a szerver is ellenőrzi.
 (() => {
-  const KULCS_MEZO = 'nova-teszt-kulcs';
-  const TESZT_KEZDET = '2027-04-01';
-  const TESZT_VEG = '2027-05-01';
-  try {
-    const urlKulcs = new URL(location.href).searchParams.get('teszt');
-    if (urlKulcs) sessionStorage.setItem(KULCS_MEZO, urlKulcs);
-  } catch { /* Munkamenet-tárolás nélkül a folyamat nem indul el. */ }
-
-  let kulcs = '';
-  try { kulcs = sessionStorage.getItem(KULCS_MEZO) || ''; } catch { /* üres marad */ }
+  // Egyelőre csak 2027. áprilisra lehet online foglalni.
+  const FOGLALAS_KEZDET = '2027-04-01';
+  const FOGLALAS_VEG = '2027-05-01';
   const panel = document.querySelector('#elerhetoseg');
   const form = document.querySelector('#enquiry');
-  if (!kulcs || !panel || !form) return;
+  if (!panel || !form) return;
 
   const { arrival, departure, guests } = form.elements;
   const forint = new Intl.NumberFormat('hu-HU');
@@ -21,7 +14,7 @@
   const valasztott = { kat: '', nev: '', ar: 0, ejszaka: 0 };
   const hibak = {
     hibas_datum: 'Ellenőrizzétek a dátumokat.',
-    teszt_idoszak: 'A tesztüzemben csak 2027. áprilisra lehet foglalni.',
+    idoszak: 'Online egyelőre csak 2027. áprilisra lehet foglalni.',
     tul_hosszu: 'Legfeljebb 14 éjszakára lehet foglalni.',
     hibas_letszam: 'A létszám nem megfelelő.',
     hibas_szoba: 'Ez a szoba már nem választható. Válasszatok másikat.',
@@ -31,10 +24,9 @@
     hibas_mezo: 'Egy mező hiányzik. Nézzétek át a képernyőt.',
   };
 
-  document.body.dataset.foglalasTeszt = '';
   const hint = document.querySelector('.booking-strip .hint');
   if (hint) {
-    hint.textContent = 'Válasszátok dátumot, és a szobák mellett megjelenik az ár. A Foglalás gombbal azonnal lefoglalhatjátok.';
+    hint.textContent = 'Válasszatok dátumot, és a szobák mellett megjelenik az ár. A Foglalás gombbal azonnal foglalhattok. Ha inkább e-mailben kérnétek ajánlatot, az is megoldható.';
   }
 
   const lap = document.createElement('dialog');
@@ -130,15 +122,14 @@
 
   // Amint megjelenik a szobalista, a gombok is bekapcsolnak.
   panel.addEventListener('nova:elerhetoseg', () => {
-    const tesztIdoszak = arrival.value >= TESZT_KEZDET && departure.value <= TESZT_VEG;
+    const foglalhato = arrival.value >= FOGLALAS_KEZDET && departure.value <= FOGLALAS_VEG;
     for (const gomb of panel.querySelectorAll('.room-book')) {
-      gomb.hidden = false;
-      gomb.disabled = !tesztIdoszak;
+      gomb.hidden = !foglalhato;
     }
-    if (!tesztIdoszak) {
+    if (!foglalhato) {
       const megy = document.createElement('p');
-      megy.className = 'availability-note fog-teszt-megjegyzes';
-      megy.textContent = 'A tesztüzemben csak 2027. áprilisra lehet foglalni.';
+      megy.className = 'availability-note fog-ablak-megjegyzes';
+      megy.textContent = 'Online egyelőre 2027. áprilisra lehet foglalni. Más időpontra kérjetek ajánlatot e-mailben.';
       panel.append(megy);
     }
   });
@@ -153,7 +144,7 @@
     try {
       const r = await fetch('api/foglalas.php', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'X-Nova-Kulcs': kulcs },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           erkezes: arrival.value,
           tavozas: departure.value,

@@ -1,12 +1,12 @@
 <?php
 // Foglalás rögzítése a DigitHotelben (WEBSERVICE 19).
-// Egyelőre csak 2027. áprilisra, és csak a kulccsal védett tesztoldalról.
+// Egyelőre csak 2027. áprilisra: a DigitHotel-hozzáférés eddig az időszakig szól.
 declare(strict_types=1);
 
 require __DIR__ . '/digithotel-konyvtar-v1.php';
 
-const TESZT_KEZDET = '2027-04-01';
-const TESZT_VEG = '2027-05-01';
+const FOGLALAS_KEZDET = '2027-04-01';
+const FOGLALAS_VEG = '2027-05-01';
 const MAX_EJSZAKA = 14;
 const MAX_FELNOTT = 6;
 const MAX_GYEREK = 4;
@@ -20,14 +20,30 @@ function sendJson(array $payload, int $status = 200): never
     exit;
 }
 
-/** A tesztoldal és a végpont közös kapuja: kulcs nélkül a végpont nem létezik. */
-function tesztKulcsEngedelyezett(?string $kulcs): void
+/** A végpont csak a honlapról érkező, mértékkel küldött kéréseket fogadja. */
+function keresVedelem(string $ip): void
 {
-    $varhato = getenv('DIGITHOTEL_TEST_KULCS');
-    if ($varhato === false || $varhato === '' || $kulcs === null || $kulcs === '' || !hash_equals($varhato, $kulcs)) {
-        http_response_code(404);
-        exit;
+    $eredet = $_SERVER['HTTP_ORIGIN'] ?? '';
+    if ($eredet !== '') {
+        $host = strtolower((string) parse_url($eredet, PHP_URL_HOST));
+        $honlapok = ['nova-house.13.140.182.77.sslip.io', 'novahousekarcag.hu', 'www.novahousekarcag.hu'];
+        if (!in_array($host, $honlapok, true)) {
+            sendJson(['error' => 'A kérés nem a honlapról érkezett.'], 403);
+        }
     }
+
+    // Óránként legfeljebb 30 próbát fogadunk egy látogatótól.
+    $fajl = sys_get_temp_dir() . '/digithotel-rate-' . md5($ip) . '.json';
+    $ido = time();
+    $adat = is_file($fajl) ? json_decode((string) file_get_contents($fajl), true) : null;
+    if (!is_array($adat) || $ido - (int) ($adat['ido'] ?? 0) > 3600) {
+        $adat = ['ido' => $ido, 'proba' => 0];
+    }
+    if ((int) ($adat['proba'] ?? 0) >= 30) {
+        sendJson(['error' => 'Túl sok kérés érkezett rövid idő alatt. Várjatok egy kicsit, vagy hívjátok a panziót.'], 429);
+    }
+    $adat['proba'] = (int) ($adat['proba'] ?? 0) + 1;
+    @file_put_contents($fajl, json_encode($adat), LOCK_EX);
 }
 
 function szoveg(string $ertek, int $min, int $max): string
@@ -45,8 +61,8 @@ function validalas(array $be): array
     if (!digithotelDatum($be['erkezes']) || !digithotelDatum($be['tavozas'])) {
         throw new InvalidArgumentException('hibas_datum');
     }
-    if ($be['erkezes'] < TESZT_KEZDET || $be['tavozas'] > TESZT_VEG || $be['tavozas'] <= $be['erkezes']) {
-        throw new InvalidArgumentException('teszt_idoszak');
+    if ($be['erkezes'] < FOGLALAS_KEZDET || $be['tavozas'] > FOGLALAS_VEG || $be['tavozas'] <= $be['erkezes']) {
+        throw new InvalidArgumentException('idoszak');
     }
     $ejszaka = (int) ((strtotime($be['tavozas']) - strtotime($be['erkezes'])) / 86400);
     if ($ejszaka > MAX_EJSZAKA) {
@@ -106,7 +122,8 @@ function naploz(array $be, string $eredmeny, string $reszlet): void
 }
 
 header('X-Content-Type-Options: nosniff');
-tesztKulcsEngedelyezett($_SERVER['HTTP_X_NOVA_KULCS'] ?? null);
+$ip = trim(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? '')[0]) ?: ($_SERVER['REMOTE_ADDR'] ?? 'ismeretlen');
+keresVedelem($ip);
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Allow: POST');

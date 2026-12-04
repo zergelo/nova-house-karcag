@@ -71,13 +71,13 @@ header('X-Content-Type-Options: nosniff');
   const forint = new Intl.NumberFormat('hu-HU');
   const hibak = {
     hibas_datum: 'Érvénytelen dátum.',
-    teszt_idoszak: 'A tesztfoglalás csak 2027. áprilisra lehetséges.',
     tul_hosszu: 'Legfeljebb 14 éjszakára lehet foglalni.',
     hibas_letszam: 'Érvénytelen létszám.',
     hibas_szoba: 'Érvénytelen szobatípus.',
     hibas_email: 'Érvénytelen e-mail-cím.',
     hibas_telefon: 'Érvénytelen telefonszám.',
     hibas_cim: 'Érvénytelen cím.',
+    idoszak: 'Online egyelőre csak 2027. áprilisra lehet foglalni.',
     hibas_mezo: 'Egy mező hiányzik vagy túl rövid.',
   };
 
