@@ -2,6 +2,10 @@
 // DigitHotel webszolgáltatás közös hívófüggvényei. Az ellenőrző kód a szerveren marad.
 declare(strict_types=1);
 
+// A válasz tiszta JSON legyen: a hibák a szerver naplóba kerülnek.
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+
 const DIGITHOTEL_URL = 'https://www.digithotel.eu/service/request_handler.php';
 
 /** A foglalási rendszer hibája vagy hiányzó beállítás. */

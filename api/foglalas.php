@@ -24,14 +24,10 @@ function sendJson(array $payload, int $status = 200): never
 function tesztKulcsEngedelyezett(?string $kulcs): void
 {
     $varhato = getenv('DIGITHOTEL_TEST_KULCS');
-    http_response_code(404);
-    if ($varhato === false || $varhato === '' || $kulcs === null || $kulcs === '') {
+    if ($varhato === false || $varhato === '' || $kulcs === null || $kulcs === '' || !hash_equals($varhato, $kulcs)) {
+        http_response_code(404);
         exit;
     }
-    if (!hash_equals($varhato, $kulcs)) {
-        exit;
-    }
-    http_response_code(200);
 }
 
 function szoveg(string $ertek, int $min, int $max): string
@@ -122,6 +118,10 @@ $be = json_decode((string) $nyers, true);
 if (!is_array($be)) {
     sendJson(['error' => 'Értelmezhetetlen kérés.'], 400);
 }
+
+// Hiányzó mező helyett üres szöveg megy a validációba, így nem keletkezik figyelmeztetés.
+$mezok = ['erkezes', 'tavozas', 'felnott', 'gyerek', 'kat_id', 'nev', 'email', 'telefon', 'orszag', 'iranyitoszam', 'varos', 'cim'];
+$be = array_map('strval', array_merge(array_fill_keys($mezok, ''), array_intersect_key($be, array_flip($mezok))));
 
 try {
     $adat = validalas($be);
