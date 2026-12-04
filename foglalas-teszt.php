@@ -40,6 +40,7 @@ header('X-Content-Type-Options: nosniff');
 </head>
 <body>
 <h1>Foglalási teszt</h1>
+<p><a href="index.html?teszt=<?= rawurlencode($kulcs) ?>">A valódi foglalási sáv kipróbálása a főoldalon ↓</a></p>
 <p class="lead">A lap a DigitHotelbe ír. Csak 2027. április 1–30. közötti érkezésre és május 1-jei kijelentkezésig foglal, legfeljebb 14 éjszakára.</p>
 <form id="foglalas" autocomplete="on">
   <label>Érkezés<input type="date" name="erkezes" min="2027-04-01" max="2027-04-30" required></label>
