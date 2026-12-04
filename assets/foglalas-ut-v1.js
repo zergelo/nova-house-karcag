@@ -79,7 +79,13 @@
   const kuldesGomb = lap.querySelector('.fog-kuldes');
 
   function idoszak() {
-    return `${napDatum.format(new Date(arrival.value + 'T12:00:00'))} – ${evNapDatum.format(new Date(departure.value + 'T12:00:00'))}`;
+    const eleje = new Date(arrival.value + 'T12:00:00');
+    const vege = new Date(departure.value + 'T12:00:00');
+    // Azonos évben az év csak egyszer szerepel: 2027. ápr. 20–23.
+    if (eleje.getFullYear() === vege.getFullYear()) {
+      return `${eleje.getFullYear()}. ${napDatum.format(eleje).replace(/\.$/, '')}–${vege.getDate()}.`;
+    }
+    return `${evNapDatum.format(eleje)} – ${evNapDatum.format(vege)}`;
   }
 
   function osszegnoSzoveg() {
