@@ -90,7 +90,7 @@ header('X-Content-Type-Options: nosniff');
     const { erkezes, tavozas } = form.elements;
     szobaSelect.innerHTML = '<option value="">Betöltés…</option>';
     lista.innerHTML = '';
-    if (!erkezes.value || !tavozas.value || !form.checkValidity()) return;
+    if (!erkezes.value || !tavozas.value || !erkezes.checkValidity() || !tavozas.checkValidity() || tavozas.value <= erkezes.value) return;
     try {
       const r = await fetch(`api/elerhetoseg.php?datum1=${erkezes.value}&datum2=${tavozas.value}`);
       const d = await r.json();
